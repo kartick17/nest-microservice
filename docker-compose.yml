@@ -1,0 +1,92 @@
+services:                                
+  # ── Databases ──────────────────────────────────
+                                                                                                                                                          
+  auth_db:
+    image: postgres:16-alpine                                                                                                                            
+    container_name: auth_db              
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: auth_db
+    ports:                                                                                                                                               
+      - '5433:5432'
+    volumes:                                                                                                                                             
+      - auth_db_data:/var/lib/postgresql/data
+
+  product_db:
+    image: postgres:16-alpine
+    container_name: product_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: product_db
+    ports:
+      - '5434:5432'
+    volumes:
+      - product_db_data:/var/lib/postgresql/data
+
+  order_db:
+    image: postgres:16-alpine
+    container_name: order_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: order_db
+    ports:
+      - '5435:5432'
+    volumes:
+      - order_db_data:/var/lib/postgresql/data
+
+  inventory_db:
+    image: postgres:16-alpine
+    container_name: inventory_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: inventory_db
+    ports:
+      - '5436:5432'
+    volumes:
+      - inventory_db_data:/var/lib/postgresql/data
+
+  email_db:
+    image: postgres:16-alpine
+    container_name: email_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: email_db
+    ports:
+      - '5437:5432'
+    volumes:
+      - email_db_data:/var/lib/postgresql/data
+
+  # ── Message Broker ─────────────────────────────                                                                                                      
+                                          
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq                                                                                                                             
+    restart: unless-stopped
+    environment:                                                                                                                                         
+      RABBITMQ_DEFAULT_USER: guest       
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:                                                                                                                                               
+      - '5672:5672'
+      - '15672:15672'                                                                                                                                    
+    volumes:                             
+      - rabbitmq_data:/var/lib/rabbitmq
+
+# ── Volumes ────────────────────────────────────                                                                                                                            
+                                                                                                                                                          
+volumes:                                                                                                                                                 
+  auth_db_data:
+  product_db_data:
+  order_db_data:
+  inventory_db_data:
+  email_db_data:
+  rabbitmq_data:

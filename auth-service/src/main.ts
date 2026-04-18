@@ -7,6 +7,9 @@ import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app/app.module';
 
+process.env.DB_PORT = process.env.DB_PORT || '5433';
+process.env.DB_NAME = process.env.DB_NAME || 'auth_db';
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const globalPrefix = 'api';

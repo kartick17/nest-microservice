@@ -1,6 +1,11 @@
-import { Injectable, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { DatabaseService } from '@microverce/common';
 import * as bcrypt from 'bcrypt';
+import * as jwt from 'jsonwebtoken';
 
 @Injectable()
 export class AuthService {
@@ -25,5 +30,29 @@ export class AuthService {
     );
 
     return result.rows[0];
+  }
+
+  async login(email: string, password: string) {
+    const result = await this.db.query(
+      'SELECT id, email, password FROM users WHERE email = $1',
+      [email],
+    );
+    const user = result.rows[0];
+    if (!user) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+
+    const accessToken = jwt.sign(
+      { sub: user.id, email: user.email },
+      process.env.JWT_SECRET || 'dev-secret-change-me',
+      { expiresIn: '15m' },
+    );
+
+    return { accessToken };
   }
 }

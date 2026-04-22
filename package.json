@@ -4,7 +4,12 @@
   "license": "MIT",
   "scripts": {
     "migration:auth:run": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d auth-service/src/data-source.ts",
-    "migration:auth:revert": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d auth-service/src/data-source.ts"
+    "migration:auth:revert": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d auth-service/src/data-source.ts",
+    "migration:auth:generate": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d auth-service/src/data-source.ts",
+    "migration:product:create": "node -r @swc-node/register ./node_modules/typeorm/cli.js migration:create",
+    "migration:product:generate": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d product-service/src/data-source.ts",
+    "migration:product:run": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d product-service/src/data-source.ts",
+    "migration:product:revert": "TS_NODE_PROJECT=tsconfig.base.json node -r @swc-node/register -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d product-service/src/data-source.ts"
   },
   "private": true,
   "dependencies": {
